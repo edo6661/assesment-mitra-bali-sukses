@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Algoritma</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .soal {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      background: #fafafa;
+    }
+
+    .soal h2 {
+      margin-top: 0;
+      font-size: 1.1rem;
+    }
+
+    .soal p {
+      margin: 8px 0;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 8px 16px;
+      background: pink;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: rgb(255, 189, 204);
+    }
+
+    .hasil {
+      margin-top: 12px;
+      padding: 10px;
+      background: #eef2ff;
+      border-radius: 4px;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="soal">
+    <h2>Soal 1 — Balik String</h2>
+    <p>Masukkan string, hasilnya akan ditampilkan dalam urutan terbalik.</p>
+    <label for="input-soal1">Input</label>
+    <input type="text" id="input-soal1" placeholder="contoh: hello">
+    <button onclick="jalankanSoal1()">Jalankan</button>
+    <div class="hasil" id="hasil-soal1">Output: -</div>
+  </div>
+
+  <div class="soal">
+    <h2>Soal 2 — FizzBuzz</h2>
+    <p>Menampilkan angka 1 hingga 100. Kelipatan 3 = Fizz, kelipatan 5 = Buzz, kelipatan 3 dan 5 = FizzBuzz.</p>
+    <button onclick="jalankanSoal2()">Jalankan</button>
+    <div class="hasil" id="hasil-soal2">Output: -</div>
+  </div>
+
+  <div class="soal">
+    <h2>Soal 3 — Jumlah Digit</h2>
+    <p>Masukkan bilangan bulat positif, hasilnya adalah jumlah semua digitnya.</p>
+    <label for="input-soal3">Input</label>
+    <input type="number" id="input-soal3" placeholder="contoh: 1234" min="0">
+    <button onclick="jalankanSoal3()">Jalankan</button>
+    <div class="hasil" id="hasil-soal3">Output: -</div>
+  </div>
+
+  <div class="soal">
+    <h2>Soal 4 — Anagram</h2>
+    <p>Masukkan dua string untuk memeriksa apakah keduanya adalah anagram.</p>
+    <label for="input-soal4a">String Pertama</label>
+    <input type="text" id="input-soal4a" placeholder="contoh: listen">
+    <label for="input-soal4b">String Kedua</label>
+    <input type="text" id="input-soal4b" placeholder="contoh: silent">
+    <button onclick="jalankanSoal4()">Jalankan</button>
+    <div class="hasil" id="hasil-soal4">Output: -</div>
+  </div>
+
+  <script>
+    function balikString(teks) {
+      let hasil = "";
+      for (let i = teks.length - 1; i >= 0; i--) {
+        hasil += teks[i];
+      }
+      return hasil;
+    }
+
+    function fizzBuzz() {
+      let hasil = [];
+      for (let angka = 1; angka <= 100; angka++) {
+        if (angka % 3 === 0 && angka % 5 === 0) {
+          hasil.push("FizzBuzz");
+        } else if (angka % 3 === 0) {
+          hasil.push("Fizz");
+        } else if (angka % 5 === 0) {
+          hasil.push("Buzz");
+        } else {
+          hasil.push(angka);
+        }
+      }
+      return hasil;
+    }
+
+    function jumlahDigit(angka) {
+      let teksAngka = String(angka);
+      let total = 0;
+      for (let i = 0; i < teksAngka.length; i++) {
+        total += Number(teksAngka[i]);
+      }
+      return total;
+    }
+
+    function adalahAnagram(teks1, teks2) {
+      if (teks1.length !== teks2.length) {
+        return false;
+      }
+
+      let huruf1 = teks1.split("").sort().join("");
+      let huruf2 = teks2.split("").sort().join("");
+
+      return huruf1 === huruf2;
+    }
+
+    function jalankanSoal1() {
+      let input = document.getElementById("input-soal1").value;
+      let output = balikString(input);
+      document.getElementById("hasil-soal1").textContent = "Output: " + output;
+    }
+
+    function jalankanSoal2() {
+      let output = fizzBuzz().join(", ");
+      document.getElementById("hasil-soal2").textContent = "Output: " + output;
+    }
+
+    function jalankanSoal3() {
+      let input = document.getElementById("input-soal3").value;
+      if (input === "") {
+        document.getElementById("hasil-soal3").textContent = "Output: masukkan angka terlebih dahulu";
+        return;
+      }
+      let angka = Number(input);
+      let output = jumlahDigit(angka);
+      document.getElementById("hasil-soal3").textContent = "Output: " + output;
+    }
+
+    function jalankanSoal4() {
+      let teks1 = document.getElementById("input-soal4a").value;
+      let teks2 = document.getElementById("input-soal4b").value;
+      let output = adalahAnagram(teks1, teks2);
+      document.getElementById("hasil-soal4").textContent = "Output: " + output;
+    }
+  </script>
+</body>
+</html>
